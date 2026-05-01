@@ -1,0 +1,38 @@
+https://docs.google.com/forms/d/e/1FAIpQLSeGo0LBjnkXnvsGjtQjc12myEL47QYcdmLJiBXurmL4QVpdGg/viewform?usp=pp_url&entry.466663870=%E3%83%86%E3%82%B9%E3%83%88%E5%A4%AA%E9%83%8E
+
+index.html:
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>アンケートへ移動中...</title>
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+</head>
+<body>
+  <p style="text-align:center; margin-top:40px; font-size:18px;">
+    アンケートページへ移動しています...<br>少々お待ちください。
+  </p>
+  <script>
+    const LIFF_ID = "2009952953-7GqR9kiJ";
+    const FORM_BASE_URL = "https://docs.google.com/forms/d/e/1FAIpQLSeGo0LBjnkXnvsGjtQjc12myEL47QYcdmLJiBXurmL4QVpdGg/viewform?usp=pp_url&entry.466663870=";
+
+    liff.init({ liffId: LIFF_ID })
+      .then(() => {
+        if (!liff.isLoggedIn()) {
+          liff.login();
+          return;
+        }
+        return liff.getProfile();
+      })
+      .then(profile => {
+        const name = encodeURIComponent(profile.displayName);
+        window.location.href = FORM_BASE_URL + name;
+      })
+      .catch(err => {
+        console.error(err);
+        window.location.href = FORM_BASE_URL;
+      });
+  </script>
+</body>
+</html>
