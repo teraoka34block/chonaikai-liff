@@ -26,9 +26,10 @@ index.html:
         return liff.getProfile();
       })
       .then(profile => {
-        const name = encodeURIComponent(profile.displayName);
-        window.location.href = FORM_BASE_URL + name;
-      })
+  const name = encodeURIComponent(profile.displayName);
+  const userId = encodeURIComponent(profile.userId);
+  window.location.href = FORM_BASE_URL + name + "&entry.1905714004=" + userId;
+})
       .catch(err => {
         console.error(err);
         window.location.href = FORM_BASE_URL;
