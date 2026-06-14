@@ -27,8 +27,7 @@ index.html:
       })
       .then(profile => {
   const name = encodeURIComponent(profile.displayName);
-  const userId = encodeURIComponent(profile.userId);
-  window.location.href = FORM_BASE_URL + name + "&entry.1905714004=" + userId;
+  window.location.href = FORM_BASE_URL + name;
 })
       .catch(err => {
         console.error(err);
